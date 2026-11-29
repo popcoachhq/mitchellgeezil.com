@@ -22,6 +22,8 @@ Here's what you can do here:
 
 Because I believe in the company I'm building. I believe there's a real need for a fitness and wellness marketplace. I believe there's no better platform for distribution than Instagram. And most importantly, I believe in myself.
 
+AND because I want to make money with social media. I need more income streams to support my basic living expenses and business. Currently, I work part time as a group fitness coach (and that barely covers rent).
+
 The longer version: I quit corporate America because I couldn't do it anymore. Not burnout exactly. I just knew I was never going to be happy building someone else's thing.
 
 Around the same time I fell hard for group fitness. The classes, the coaches, the community. I'd never been that happy in a room full of people. Especially post-COVID era.
