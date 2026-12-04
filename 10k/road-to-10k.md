@@ -102,6 +102,17 @@ I also had Claude take control of my computer, open my Instagram and pull the In
 
 The two lines that matter are "do not suggest content yet" and "be honest with me even if the news is bad." Then keep using the same chat. Mine knows my numbers now.
 
+## Money made
+
+What this account has earned since Day 1 (November 23), updated each morning with the daily log. Only the money that ends up in my pocket. Free products from brands aren't counted.
+
+| | | |
+|---|---|---|
+| Earned since Day 1 | $0.06 | Updated December 4 |
+| Amazon storefront | $0.06 | 66 clicks, 1 order (last 30 days) |
+| Brand deals | $0 | Wix offer closed December 1 |
+| Centric | $0 | No sales yet |
+
 ## Daily log
 
 Newest day on top. Each morning at 9am ET the previous day gets its row: the follower count that morning, what went out, what it did, and what I learned (the numbers for each post in KPIs, then the lesson, why, and what changes). Pace needed on Day 1 (Nov 23): 156 a day, recalculated each day as (10,000 minus followers) divided by days left.
