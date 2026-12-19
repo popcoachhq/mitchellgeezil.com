@@ -108,8 +108,8 @@ What this account has earned since Day 1 (November 23), updated each morning wit
 
 | | | |
 |---|---|---|
-| Earned since Day 1 | $0.06 | Updated December 5 |
-| Amazon storefront | $0.06 | 69 clicks, 1 order (last 30 days) |
+| Earned since Day 1 | $0.06 | Updated December 19 |
+| Amazon storefront | $0.06 | 56 clicks, 1 order (last 30 days) |
 | Brand deals | $0 | Wix offer closed December 1 |
 | Centric | $0 | No sales yet |
 
