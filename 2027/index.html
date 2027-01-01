@@ -74,8 +74,8 @@ footer.sub{margin-inline:auto}footer{padding-block:48px max(48px,env(safe-area-i
 <main id="app"><noscript><p class="in">This page needs JavaScript to draw the tracker.</p></noscript></main>
 <script>
 {
-// Everything on this page comes from goals.json. Goals sit in the "groups" listed there and are numbered
-// in order. Every goal has the same layout. The first goal also gets the big map and the charts.
+// Everything on this page comes from goals.json. Goals sit in the "groups" listed there sorted by due
+// date and numbered. Every goal has the same layout. The first goal in the file also gets the big map and charts.
 // Goal types: "total" adds entries up. "number" uses the latest entry. "yes" is done once it has an entry.
 // "steps" is a short checklist: a step is done once it has a date.
 // Add "pace" to a run, like "pace":"9:06", and the page tracks average pace over time.
@@ -123,7 +123,7 @@ function render(data){
   <details><summary>Every ${esc(name)} (${s.es.length})</summary><table><thead><tr><th>Date</th><th>${esc(g.units)}</th>${clock.length?'<th>Pace</th>':''}<th>Note</th></tr></thead><tbody>${[...s.es].reverse().map(e=>`<tr><td>${nice(e.date)}</td><td>${fmt(e.amount,2)}</td>${clock.length?`<td>${e.seconds?mmss(e.seconds/e.amount):''}</td>`:''}<td>${esc(e.note)}</td></tr>`).join('')}</tbody></table></details>`:''}`;
   const groups=data.groups||[{title:'My goals',label:'Goal',kind:'goals'}];
   const sections=groups.map((q,i)=>{
-    const list=data.goals.filter(x=>x.group===q.id);if(!list.length)return'';
+    const list=data.goals.filter(x=>x.group===q.id).sort((a,b)=>at(a.due)-at(b.due));if(!list.length)return'';
     return`<section class="sec${i%2?' band':''}"><div class="in"><h2>${esc(q.title)}</h2><p class="sub">${list.length} ${esc(q.kind)} for ${data.year}. The thin line on a bar is where today should be.</p>
     ${list.map((x,k)=>`<article class="goal"><div><p class="num"><i></i>${esc(q.label)} ${k+1}</p><h3>${esc(x.title)}</h3><p class="sub">${x.when?esc(x.when):'Due '+nice(x.due)}</p></div><div>${x===g?big:body(x,stats(x,today))}</div></article>`).join('')}</div></section>`;
   }).join('');
