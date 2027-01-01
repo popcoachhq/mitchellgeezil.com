@@ -49,7 +49,7 @@
       "type": "steps",
       "title": "Run a half marathon",
       "start": "2027-01-01",
-      "due": "2027-12-31",
+      "due": "2027-06-30",
       "steps": [
         {
           "name": "Sign up",
@@ -60,7 +60,8 @@
           "date": null
         }
       ],
-      "group": "smart"
+      "group": "smart",
+      "note": "Due Jun 30"
     },
     {
       "id": "instagram",
