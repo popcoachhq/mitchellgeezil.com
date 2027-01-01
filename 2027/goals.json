@@ -4,11 +4,15 @@
   "groups": [
     {
       "id": "smart",
-      "title": "SMART goals"
+      "title": "My goals",
+      "label": "Goal",
+      "kind": "SMART goals"
     },
     {
       "id": "moonshot",
-      "title": "Moonshots"
+      "title": "My moonshots",
+      "label": "Moonshot",
+      "kind": "moonshot goals"
     }
   ],
   "goals": [
@@ -61,8 +65,7 @@
           "date": null
         }
       ],
-      "group": "smart",
-      "note": "Due Jun 30"
+      "group": "smart"
     },
     {
       "id": "instagram",
@@ -96,7 +99,7 @@
       "start": "2027-01-01",
       "due": "2027-12-31",
       "group": "smart",
-      "note": "In my next evaluation. Due Dec 31",
+      "note": "In my next evaluation.",
       "steps": [
         {
           "name": "Exceed Pro Coach expectations",
@@ -116,7 +119,8 @@
       "due": "2027-12-31",
       "hit": [],
       "missed": [],
-      "group": "smart"
+      "group": "smart",
+      "when": "Every month"
     },
     {
       "id": "full",
