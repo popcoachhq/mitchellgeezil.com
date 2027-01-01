@@ -60,6 +60,30 @@
           "date": null
         }
       ]
+    },
+    {
+      "id": "instagram",
+      "type": "number",
+      "title": "Hit 10K followers on Instagram",
+      "from": 5118,
+      "target": 10000,
+      "unit": "follower",
+      "units": "followers",
+      "start": "2027-01-01",
+      "due": "2027-03-10",
+      "source": {
+        "page": "/10k/",
+        "selector": ".progress",
+        "attribute": "aria-valuenow",
+        "updated": ".updated",
+        "link": "Daily numbers"
+      },
+      "entries": [
+        {
+          "date": "2027-01-01",
+          "amount": 5118
+        }
+      ]
     }
   ]
 }

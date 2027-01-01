@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 goal tracker · Mitchell Geezil</title>
-<meta name="description" content="Mitchell Geezil's 2027 goal tracker. Run 1,000 miles. Read 2 books a month. Run a half marathon and a full marathon.">
+<meta name="description" content="Mitchell Geezil's 2027 goal tracker. Run 1,000 miles. Read 2 books a month. Run a half marathon and a full marathon. Hit 10K on Instagram.">
 <meta property="og:title" content="2027 goal tracker">
-<meta property="og:description" content="Run 1,000 miles. Read 2 books a month. Run a half marathon and a full marathon.">
+<meta property="og:description" content="Run 1,000 miles. Read 2 books a month. Run a half marathon and a full marathon. Hit 10K on Instagram.">
 <meta property="og:image" content="https://mitchellgeezil.com/img/mitchell.jpg">
 <meta property="og:url" content="https://mitchellgeezil.com/2027/">
 <meta property="og:type" content="website">
@@ -52,7 +52,7 @@ details{margin-top:28px}summary{cursor:pointer;font-weight:700;padding-block:10p
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th::first-letter,.tip::first-letter{text-transform:uppercase}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}th{color:var(--fg-2);font-size:15px}
 .more{padding-top:48px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 32px;margin-top:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:36px 48px;margin-top:22px}
 .card p{margin:0}.card h4{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
 .card .n{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}.card .n small{font-size:1rem;font-weight:600;letter-spacing:0;color:var(--fg-2)}
 .meter{position:relative;height:12px;border-radius:6px;background:var(--todo);margin:10px 0 8px}
@@ -94,7 +94,7 @@ function stats(g,today){
   const left=Math.max(0,g.target-now), days=Math.max(0,(t1-today)/DAY);
   return{es,from,now,pace,left,days,gap:now-pace,perWeek:days?left/days*7:left,done:now>=g.target};
 }
-const gapText=(s,u)=>s.done?'Done':Math.abs(s.gap)<.05?'Even':fmt(Math.abs(s.gap))+(s.gap>0?' ahead':' behind');
+const gapText=(s,d=1)=>s.done?'Done':fmt(Math.abs(s.gap),d)==='0'?'Even':fmt(Math.abs(s.gap),d)+(s.gap>0?' ahead':' behind');
 
 function render(data){
   const today=data.asOf?at(data.asOf):localToday(), y0=Date.UTC(data.year,0,1), yDays=(Date.UTC(data.year+1,0,1)-y0)/DAY;
@@ -132,9 +132,28 @@ function card(g,s){
     <ul class="steps">${g.steps.map(x=>`<li><i${x.date?' class="on"':''}></i>${esc(x.name)}<span>${x.date?'Done '+nice(x.date):'Not yet'}</span></li>`).join('')}</ul></div>`;
   }
   if(g.type==='yes')return`<div class="card"><h4>${esc(g.title)}</h4><p class="n">${s.es.length?'Done':'Not yet'}</p><p class="s">${s.es.length?nice(s.es.at(-1).date):'Due '+nice(g.due)}</p></div>`;
-  const pc=v=>clamp((v-s.from)/(g.target-s.from)*100,0,100), p=g.prefix||'';
+  const pc=v=>clamp(v/g.target*100,0,100), p=g.prefix||'', num=g.type==='number', gt=gapText(s,num?0:1);
   return`<div class="card"><h4>${esc(g.title)}</h4><p class="n">${esc(p)}${fmt(s.now)} <small>of ${esc(p)}${fmt(g.target)} ${esc(g.units)}</small></p>
-  <div class="meter" role="img" aria-label="${fmt(pc(s.now),0)}% done"><b style="width:${pc(s.now)}%"></b>${s.done?'':`<i style="left:${pc(s.pace)}%"></i>`}</div><p class="s">${s.done?'Done':gapText(s)+(Math.abs(s.gap)<.05?' with':s.gap>0?' of':'')+' pace. Due '+nice(g.due)}</p></div>`;
+  <div class="meter" role="img" aria-label="${fmt(pc(s.now),0)}% done"><b style="width:${pc(s.now)}%"></b>${s.done?'':`<i style="left:${pc(s.pace)}%"></i>`}</div><p class="s">${s.done?'Done':gt+(gt==='Even'?' with':s.gap>0?' of':'')+' pace. Due '+nice(g.due)}</p>${num?`<p class="s">${s.done||!s.days?'':`Needs ${fmt(Math.ceil(s.left/s.days))} a day. `}${s.es.length?'Updated '+nice(s.es.at(-1).date)+'.':''}${g.source?` <a href="${esc(g.source.page)}">${esc(g.source.link)}</a>`:''}</p>`:''}</div>`;
+}
+
+// A goal with a "source" reads its latest number from another page on the same site.
+// If that page can't be read, the card keeps the last entry saved in goals.json.
+async function pull(data){
+  let changed=false;
+  await Promise.all(data.goals.filter(g=>g.source).map(async g=>{
+    try{
+      const q=g.source, res=await fetch(q.page,{cache:'no-cache'});if(!res.ok)return;
+      const doc=new DOMParser().parseFromString(await res.text(),'text/html');
+      const amount=Number(doc.querySelector(q.selector)?.getAttribute(q.attribute));
+      const m=doc.querySelector(q.updated)?.textContent.match(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/), mo=m?MON.indexOf(m[1])+1:0;
+      if(!(amount>0)||!mo)return;
+      const date=`${m[3]}-${String(mo).padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+      if((g.entries||[]).some(e=>e.date>date))return;
+      g.entries=[...(g.entries||[]).filter(e=>e.date!==date),{date,amount}];changed=true;
+    }catch{}
+  }));
+  if(changed)render(data);
 }
 
 let ro;
@@ -169,7 +188,7 @@ function drawMap(g,s){
 }
 
 if(window.TRACKER_DATA){window.renderTracker=render;render(window.TRACKER_DATA)}
-else fetch('goals.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(render)
+else fetch('goals.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{render(d);pull(d)})
   .catch(()=>{app.innerHTML='<p class="in" style="padding-block:60px">The tracker did not load. Refresh the page.</p>'});
 }
 </script>
