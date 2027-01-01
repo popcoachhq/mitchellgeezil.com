@@ -35,7 +35,7 @@ h4{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;margi
 .sub{color:var(--fg-2);font-size:16px;font-weight:500;margin:0}
 .sec{border-top:1px solid var(--rule);padding-block:44px 20px}
 .goal{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:18px 48px;border-top:1px solid var(--rule);padding-block:32px 36px}
-.sec h2+.sub{margin-bottom:28px}
+.sec h2{margin-bottom:28px}
 .num{font-size:16px;font-weight:700;margin:0 0 6px}.num i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--done);margin-right:8px}
 .n{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}.n small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--fg-2)}
 .goal .n~.sub{margin-top:12px}.chart{margin-top:40px}.chart .sub{margin-bottom:18px}
@@ -120,10 +120,10 @@ function render(data){
   <div class="map" id="pace"><svg role="img" aria-label="Pace of every ${esc(name)} over time. The average is ${mmss(paceOf(clock))} a ${esc(g.unit)}."></svg><div class="tip" hidden></div></div>
   <ul class="key"><li><i class="dot"></i>Each ${esc(name)}</li>${clock.length>1?`<li><i class="line"></i>Average of the last 5</li>`:''}</ul></div>`:''}
   <details><summary>Every ${esc(name)} (${s.es.length})</summary><table><thead><tr><th>Date</th><th>${esc(g.units)}</th>${clock.length?'<th>Pace</th>':''}<th>Note</th></tr></thead><tbody>${[...s.es].reverse().map(e=>`<tr><td>${nice(e.date)}</td><td>${fmt(e.amount,2)}</td>${clock.length?`<td>${e.seconds?mmss(e.seconds/e.amount):''}</td>`:''}<td>${esc(e.note)}</td></tr>`).join('')}</tbody></table></details>`:''}`;
-  const groups=data.groups||[{title:'My goals',label:'Goal',kind:'goals'}];
+  const groups=data.groups||[{title:'GOALS',label:'Goal'}];
   const sections=groups.map((q,i)=>{
     const list=data.goals.filter(x=>x.group===q.id).sort((a,b)=>at(a.due)-at(b.due));if(!list.length)return'';
-    return`<section class="sec${i%2?' band':''}"><div class="in"><h2>${esc(q.title)}</h2><p class="sub">${list.length} ${esc(q.kind)} for ${data.year}.</p>
+    return`<section class="sec${i%2?' band':''}"><div class="in"><h2>${esc(q.title)}</h2>
     ${list.map((x,k)=>`<article class="goal"><div><p class="num"><i></i>${esc(q.label)} ${k+1}</p><h3>${esc(x.title)}</h3><p class="sub">${x.when?esc(x.when):'Due '+nice(x.due)}</p></div>${(h=>h?`<div>${h}</div>`:"")(x===g?big:body(x,stats(x,today)))}</article>`).join('')}</div></section>`;
   }).join('');
   app.innerHTML=`<div class="in top"><h1>${esc(data.title)}</h1><p class="sub">Day ${day} of ${yDays}</p></div>

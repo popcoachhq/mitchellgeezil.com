@@ -4,15 +4,13 @@
   "groups": [
     {
       "id": "smart",
-      "title": "My goals",
-      "label": "Goal",
-      "kind": "SMART goals"
+      "title": "SMART GOALS",
+      "label": "Goal"
     },
     {
       "id": "moonshot",
-      "title": "My moonshots",
-      "label": "Moonshot",
-      "kind": "moonshot goals"
+      "title": "MOONSHOTS",
+      "label": "Moonshot"
     }
   ],
   "goals": [
