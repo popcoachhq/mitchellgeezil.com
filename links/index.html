@@ -24,19 +24,25 @@
 .bio header p{text-wrap:balance;color:var(--fg-2);margin:0}
 .bio h2{font-size:1.05rem;font-weight:700;letter-spacing:-.01em;margin:32px 0 12px}
 .bio ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.bio li a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:14px 20px;background:var(--band);border-radius:20px;text-decoration:none;color:var(--fg)}
+.bio li a,.bio summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:14px 20px;background:var(--band);border-radius:20px;text-decoration:none;color:var(--fg)}
 .bio li a:hover,.bio li a:active{background:var(--fg);color:var(--bg)}
 .bio li strong{display:block;font-weight:700;line-height:1.3}
 .bio li span span{display:block;font-size:.92rem;line-height:1.35;opacity:.75}
 .bio li svg{flex:none;width:20px;height:20px}
-.bio .main a{background:var(--fg);color:var(--bg)}
-.bio .main a:hover,.bio .main a:active{background:var(--band);color:var(--fg)}
+.bio details{background:var(--fg);color:var(--bg);border-radius:20px}
+.bio summary{background:none;color:inherit;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.bio summary::-webkit-details-marker{display:none}
+.bio summary:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.bio details[open] summary svg{transform:rotate(180deg)}
+.bio .opts{display:grid;gap:8px;padding:0 10px 10px}
+.bio .opts a{min-height:54px;padding:10px 14px;border-radius:12px;background:var(--bg);color:var(--fg)}
+.bio .opts a:hover,.bio .opts a:active{background:var(--band);color:var(--fg)}
 .bio [hidden]{display:none}
 .bio .fine{font-size:.85rem;color:var(--fg-2);margin:12px 0 0}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="go" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="go" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="down" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <main class="bio">
   <header>
     <img src="/img/mitchell.jpg" alt="Mitchell" width="112" height="112">
@@ -45,9 +51,14 @@
   </header>
 
   <ul>
-    <li class="main"><a href="https://popcoach.io"><span><strong>Popcoach</strong><span>The fitness app I'm building</span></span><svg aria-hidden="true"><use href="#go"/></svg></a></li>
-    <li><a href="https://apps.apple.com/app/id6759814275"><span><strong>Popcoach for iPhone</strong><span>On the App Store</span></span><svg aria-hidden="true"><use href="#go"/></svg></a></li>
-    <li><a href="https://play.google.com/store/apps/details?id=io.popcoach.app"><span><strong>Popcoach for Android</strong><span>On Google Play</span></span><svg aria-hidden="true"><use href="#go"/></svg></a></li>
+    <li class="main"><details>
+      <summary><span><strong>Popcoach</strong><span>The fitness app I'm building</span></span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <div class="opts">
+        <a href="https://popcoach.io"><strong>Popcoach website</strong><svg aria-hidden="true"><use href="#go"/></svg></a>
+        <a href="https://apps.apple.com/app/id6759814275"><strong>Download for iPhone</strong><svg aria-hidden="true"><use href="#go"/></svg></a>
+        <a href="https://play.google.com/store/apps/details?id=io.popcoach.app"><strong>Download for Android</strong><svg aria-hidden="true"><use href="#go"/></svg></a>
+      </div>
+    </details></li>
     <li><a href="/10k/"><span><strong>Winter arc</strong><span>Instagrammaxxing to 10K</span></span><svg aria-hidden="true"><use href="#go"/></svg></a></li>
     <li><a href="/2027/"><span><strong>2027 goal tracker</strong><span>My goals and moonshots</span></span><svg aria-hidden="true"><use href="#go"/></svg></a></li>
   </ul>
