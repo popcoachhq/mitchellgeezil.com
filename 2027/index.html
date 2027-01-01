@@ -134,7 +134,7 @@ function card(g,s){
   if(g.type==='steps'){
     const k=g.steps.filter(x=>x.date).length, all=k===g.steps.length;
     return`<div class="card"><h4>${esc(g.title)}</h4><p class="n">${all?'Done':k+` <small>of ${g.steps.length} steps</small>`}</p>
-    <ul class="steps">${g.steps.map(x=>`<li><i${x.date?' class="on"':''}></i>${esc(x.name)}<span>${x.date?'Done '+nice(x.date):'Not yet'}</span></li>`).join('')}</ul></div>`;
+    <ul class="steps">${g.steps.map(x=>`<li><i${x.date?' class="on"':''}></i>${esc(x.name)}<span>${x.date?'Done '+nice(x.date):'Not yet'}</span></li>`).join('')}</ul>${g.note&&!all?`<p class="s">${esc(g.note)}</p>`:''}</div>`;
   }
   if(g.type==='yes')return`<div class="card"><h4>${esc(g.title)}</h4><p class="n">${s.es.length?'Done':'Not yet'}</p><p class="s">${s.es.length?nice(s.es.at(-1).date):'Due '+nice(g.due)}</p></div>`;
   const pc=v=>clamp(v/g.target*100,0,100), p=g.prefix||'', num=g.type==='number', gt=gapText(s,num?0:1);
