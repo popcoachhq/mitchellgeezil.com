@@ -20,7 +20,7 @@
   +'.menu .menu-me{font-size:18px;font-weight:800;letter-spacing:-.02em}'
   +'.menu div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}'
   +'.menu .menu-contact{background:var(--m-fg);color:var(--m-bg);border-radius:999px;padding:8px 16px}.menu .menu-contact:hover{background:#FF5A3C;color:#fff}'
-  +'@media(max-width:760px){.menu{font-size:14px}.menu nav{padding-top:8px;padding-bottom:8px;gap:2px 24px}.menu div{gap:2px 12px}.menu .menu-contact{padding:3px 12px}}'
+  +'@media(max-width:900px){.menu{font-size:14px}.menu nav{padding-top:8px;padding-bottom:8px;gap:2px 24px}.menu div{gap:2px 12px}.menu .menu-contact{padding:3px 12px}}'
   // Links to a spot on the page stop below the menu, not under it.
   +'html{scroll-padding-top:var(--menu-h,68px)}h2[id]{scroll-margin-top:12px!important}';
   var links=items.map(function(i){
