@@ -57,7 +57,6 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th::first-letter,.tip::first-letter{text-transform:uppercase}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}th{color:var(--fg-2);font-size:15px}
 .meter{position:relative;height:12px;border-radius:6px;background:var(--todo);margin:0}
 .meter b{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--done)}
-.meter i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fg)}
 .steps{list-style:none;margin:0;padding:0}.steps li{display:flex;align-items:center;gap:9px;padding:6px 0;font-weight:600}
 .steps i{width:16px;height:16px;border-radius:4px;background:var(--todo)}.steps .on{background:var(--done)}.steps span{margin-left:auto;color:var(--fg-2);font-size:16px;font-weight:500}
 .months{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
@@ -101,7 +100,7 @@ function stats(g,today){
   const left=Math.max(0,g.target-now), days=Math.max(0,(t1-today)/DAY);
   return{es,from,now,pace,left,days,gap:now-pace,perWeek:days?left/days*7:left,done:now>=g.target};
 }
-const paceText=(s,d=1)=>{const n=fmt(Math.abs(s.gap),d);return n==="0"?"Even with pace.":n+(s.gap>0?" ahead of pace.":" behind pace.")};
+const paceText=(g,s,d=1)=>{const n=fmt(Math.abs(s.gap),d);return n==="0"?"On track.":`${n} ${n==="1"?g.unit:g.units} ${s.gap>0?"ahead of":"behind"} schedule.`};
 
 function render(data){
   const today=data.asOf?at(data.asOf):localToday(), y0=Date.UTC(data.year,0,1), yDays=(Date.UTC(data.year+1,0,1)-y0)/DAY;
@@ -112,8 +111,8 @@ function render(data){
   const clock=timed(s);
   const big=`<p class="n">${fmt(s.now)} <small>of ${fmt(g.target)} ${esc(g.units)}</small></p>
   <div class="map" id="map"><svg role="img" aria-label="${fmt(s.now)} of ${fmt(g.target)} ${esc(g.units)} done"></svg><div class="tip" hidden></div></div>
-  <ul class="key"><li><i style="background:var(--done)"></i>Done</li><li><i style="background:var(--pace)"></i>Behind pace</li><li><i style="background:var(--todo)"></i>To go</li><li id="per"></li></ul>
-  <p class="sub">${s.done?'Done.':paceText(s)+` Needs ${fmt(s.perWeek)} a week.`}</p>
+  <ul class="key"><li><i style="background:var(--done)"></i>Done</li><li><i style="background:var(--pace)"></i>Behind schedule</li><li><i style="background:var(--todo)"></i>To go</li><li id="per"></li></ul>
+  <p class="sub">${s.done?'Done.':paceText(g,s)+` Needs ${fmt(s.perWeek)} a week.`}</p>
   ${s.es.length?`<div class="chart"><h4>${esc(g.units[0].toUpperCase()+g.units.slice(1))} by month</h4><p class="sub">Dashed line: ${fmt(per)} a month.</p>
   <div class="cols"><div class="goal-line" style="bottom:${per/top*100}%"></div>${months.map((m,i)=>`<div class="col" title="${MON[i]}: ${fmt(m)} ${esc(g.units)}">${m?`<span>${fmt(m,0)}</span>`:''}<b style="height:${m/top*100}%"></b></div>`).join('')}</div>
   <div class="mon">${MON.map(m=>`<abbr title="${m}"><span class="l">${m.slice(0,3)}</span><span class="s1">${m[0]}</span></abbr>`).join('')}</div></div>
@@ -124,7 +123,7 @@ function render(data){
   const groups=data.groups||[{title:'My goals',label:'Goal',kind:'goals'}];
   const sections=groups.map((q,i)=>{
     const list=data.goals.filter(x=>x.group===q.id).sort((a,b)=>at(a.due)-at(b.due));if(!list.length)return'';
-    return`<section class="sec${i%2?' band':''}"><div class="in"><h2>${esc(q.title)}</h2><p class="sub">${list.length} ${esc(q.kind)} for ${data.year}. The thin line on a bar is where today should be.</p>
+    return`<section class="sec${i%2?' band':''}"><div class="in"><h2>${esc(q.title)}</h2><p class="sub">${list.length} ${esc(q.kind)} for ${data.year}.</p>
     ${list.map((x,k)=>`<article class="goal"><div><p class="num"><i></i>${esc(q.label)} ${k+1}</p><h3>${esc(x.title)}</h3><p class="sub">${x.when?esc(x.when):'Due '+nice(x.due)}</p></div><div>${x===g?big:body(x,stats(x,today))}</div></article>`).join('')}</div></section>`;
   }).join('');
   app.innerHTML=`<div class="in top"><h1>${esc(data.title)}</h1><p class="sub">Day ${day} of ${yDays}</p></div>
@@ -149,8 +148,8 @@ function body(g,s){
   if(g.type==='yes')return`<p class="n">${s.es.length?'Done <small>'+nice(s.es.at(-1).date)+'</small>':'Not yet'}</p>${note}`;
   const pc=v=>clamp(v/g.target*100,0,100), p=g.prefix||'', num=g.type==='number';
   return`<p class="n">${esc(p)}${fmt(s.now)} <small>of ${esc(p)}${fmt(g.target)} ${esc(g.units)}</small></p>
-  <div class="meter" role="img" aria-label="${fmt(pc(s.now),0)}% done"><b style="width:${pc(s.now)}%"></b>${s.done?'':`<i style="left:${pc(s.pace)}%"></i>`}</div>
-  <p class="sub">${s.done?'Done.':paceText(s,num?0:1)}${num?`${s.done||!s.days?'':` Needs ${fmt(Math.ceil(s.left/s.days))} a day.`}${s.es.length?' Updated '+nice(s.es.at(-1).date)+'.':''}${g.source?` <a href="${esc(g.source.page)}">${esc(g.source.link)}</a>`:''}`:''}</p>${note}`;
+  <div class="meter" role="img" aria-label="${fmt(pc(s.now),0)}% done"><b style="width:${pc(s.now)}%"></b></div>
+  <p class="sub">${s.done?'Done.':paceText(g,s,num?0:1)}${num?`${s.done||!s.days?'':` Needs ${fmt(Math.ceil(s.left/s.days))} a day.`}${s.es.length?' Updated '+nice(s.es.at(-1).date)+'.':''}${g.source?` <a href="${esc(g.source.page)}">${esc(g.source.link)}</a>`:''}`:''}</p>${note}`;
 }
 
 // A goal with a "source" reads its latest number from another page on the same site.
@@ -230,7 +229,7 @@ function drawMap(g,s){
     const r=svg.getBoundingClientRect(), cx=Math.floor((e.clientX-r.left-pad)/step), cy=Math.floor((e.clientY-r.top)/step), i=cy*cols+cx;
     if(cx<0||cx>=cols||i<0||i>=n){tip.hidden=true;return}
     const hit=ends.find(([t])=>t>=(i+1)*unit-1e-9);
-    tip.textContent=`${g.unit} ${fmt((i+1)*unit,0)}: `+(hit?nice(hit[1].date):(i+1)*unit<=s.pace?'behind pace':'to go');
+    tip.textContent=`${g.unit} ${fmt((i+1)*unit,0)}: `+(hit?nice(hit[1].date):(i+1)*unit<=s.pace?'behind schedule':'to go');
     tip.hidden=false;const half=tip.offsetWidth/2;
     tip.style.left=clamp(pad+(cx+.5)*step,half,r.width-half)+'px';tip.style.top=cy*step-6+'px';
   };
