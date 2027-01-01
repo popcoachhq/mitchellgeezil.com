@@ -22,7 +22,12 @@
       "entryName": "run",
       "start": "2027-01-01",
       "due": "2027-12-31",
-      "entries": [],
+      "entries": [
+        {
+          "date": "2027-01-01",
+          "amount": 5
+        }
+      ],
       "group": "smart"
     },
     {
