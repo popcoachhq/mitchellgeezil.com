@@ -83,6 +83,15 @@
       "group": "smart"
     },
     {
+      "id": "coach",
+      "type": "yes",
+      "title": "Become a senior master coach at solidcore",
+      "start": "2027-01-01",
+      "due": "2027-12-31",
+      "entries": [],
+      "group": "smart"
+    },
+    {
       "id": "full",
       "type": "steps",
       "title": "Run a full marathon",
