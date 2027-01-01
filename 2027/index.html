@@ -79,7 +79,7 @@ footer{padding-block:48px max(48px,env(safe-area-inset-bottom,0px));color:var(--
 // sorted into the "groups" listed there.
 // Goal types: "total" adds entries up. "number" uses the latest entry. "yes" is done once it has an entry.
 // "steps" is a short checklist: a step is done once it has a date.
-// Add "seconds" to a run (35:30 is 2130) and the page tracks average pace over time.
+// Add "pace" to a run, like "pace":"9:06", and the page tracks average pace over time.
 // "months" has one box per month. List month numbers under "hit" or "missed", like "hit":[1,2].
 const DAY=864e5, MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const app=document.getElementById('app');
@@ -91,7 +91,8 @@ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const localToday=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())};
 
 function stats(g,today){
-  const es=[...(g.entries||[])].filter(e=>at(e.date)<=today).sort((a,b)=>a.date<b.date?-1:1);
+  const es=[...(g.entries||[])].filter(e=>at(e.date)<=today).sort((a,b)=>a.date<b.date?-1:1)
+    .map(e=>{const[m,x]=String(e.pace||'').split(':').map(Number);return e.pace&&m*60+x>0?{...e,seconds:(m*60+x)*e.amount}:e});
   const from=g.from||0, t0=at(g.start), t1=at(g.due)+DAY;
   const now=g.type==='number'?(es.length?es.at(-1).amount:from):es.reduce((s,e)=>s+e.amount,0);
   // Pace counts finished days, so day 1 starts even. With "paceBy":"month" it counts finished months.
@@ -130,7 +131,7 @@ function render(data){
   <h3>${esc(g.units[0].toUpperCase()+g.units.slice(1))} by month</h3><p class="sub">Dashed line: ${fmt(per)} a month.</p>
   <div class="cols"><div class="goal-line" style="bottom:${per/top*100}%"></div>${months.map((m,i)=>`<div class="col" title="${MON[i]}: ${fmt(m)} ${esc(g.units)}">${m?`<span>${fmt(m,0)}</span>`:''}<b style="height:${m/top*100}%"></b></div>`).join('')}</div>
   <div class="mon">${MON.map(m=>`<abbr title="${m}"><span class="l">${m.slice(0,3)}</span><span class="s1">${m[0]}</span></abbr>`).join('')}</div>
-  ${clock.length?`<div class="pace"><h3>Average pace: ${mmss(paceOf(clock))} a ${esc(g.unit)}</h3><p class="sub">Higher on the chart is faster.</p>
+  ${clock.length?`<div class="pace"><h3>Average ${esc(g.unit)} pace: ${mmss(paceOf(clock))}</h3><p class="sub">Higher on the chart is faster.</p>
   <div class="map" id="pace"><svg role="img" aria-label="Pace of every ${esc(name)} over time. The average is ${mmss(paceOf(clock))} a ${esc(g.unit)}."></svg><div class="tip" hidden></div></div>
   <ul class="key"><li><i class="dot"></i>Each ${esc(name)}</li>${clock.length>1?`<li><i class="line"></i>Average of the last 5</li>`:''}</ul></div>`:''}
   ${s.es.length?`<details><summary>Every ${esc(name)} (${s.es.length})</summary><table><thead><tr><th>Date</th><th>${esc(g.units)}</th>${clock.length?'<th>Pace</th>':''}<th>Note</th></tr></thead><tbody>${[...s.es].reverse().map(e=>`<tr><td>${nice(e.date)}</td><td>${fmt(e.amount,2)}</td>${clock.length?`<td>${e.seconds?mmss(e.seconds/e.amount):''}</td>`:''}<td>${esc(e.note)}</td></tr>`).join('')}</tbody></table></details>`:''}
