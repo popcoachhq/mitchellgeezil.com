@@ -102,6 +102,16 @@
       ]
     },
     {
+      "id": "content-income",
+      "type": "months",
+      "title": "Make $2,000 a month with content to pay my rent",
+      "start": "2027-01-01",
+      "due": "2027-12-31",
+      "hit": [],
+      "missed": [],
+      "group": "smart"
+    },
+    {
       "id": "full",
       "type": "steps",
       "title": "Run a full marathon",
@@ -142,16 +152,6 @@
           "amount": 5118
         }
       ],
-      "group": "moonshot"
-    },
-    {
-      "id": "content-income",
-      "type": "months",
-      "title": "Make $2,000 a month with content",
-      "start": "2027-01-01",
-      "due": "2027-12-31",
-      "hit": [],
-      "missed": [],
       "group": "moonshot"
     }
   ]
