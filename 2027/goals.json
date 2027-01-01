@@ -51,21 +51,12 @@
     },
     {
       "id": "half",
-      "type": "steps",
+      "type": "yes",
       "title": "Run a half marathon",
       "start": "2027-01-01",
       "due": "2027-06-30",
-      "steps": [
-        {
-          "name": "Sign up",
-          "date": null
-        },
-        {
-          "name": "Run it",
-          "date": null
-        }
-      ],
-      "group": "smart"
+      "group": "smart",
+      "entries": []
     },
     {
       "id": "instagram",
@@ -94,22 +85,12 @@
     },
     {
       "id": "coach",
-      "type": "steps",
-      "title": "Become a senior master coach at solidcore",
+      "type": "yes",
+      "title": "Get promoted to senior master coach at solidcore",
       "start": "2027-01-01",
       "due": "2027-12-31",
       "group": "smart",
-      "note": "In my next evaluation.",
-      "steps": [
-        {
-          "name": "Exceed Pro Coach expectations",
-          "date": null
-        },
-        {
-          "name": "Meet Senior Master Coach expectations",
-          "date": null
-        }
-      ]
+      "entries": []
     },
     {
       "id": "content-income",
@@ -124,21 +105,12 @@
     },
     {
       "id": "full",
-      "type": "steps",
+      "type": "yes",
       "title": "Run a full marathon",
       "start": "2027-01-01",
       "due": "2027-12-31",
-      "steps": [
-        {
-          "name": "Sign up",
-          "date": null
-        },
-        {
-          "name": "Run it",
-          "date": null
-        }
-      ],
-      "group": "moonshot"
+      "group": "moonshot",
+      "entries": []
     },
     {
       "id": "instagram-20k",

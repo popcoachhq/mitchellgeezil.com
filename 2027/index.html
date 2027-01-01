@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 goal tracker · Mitchell Geezil</title>
-<meta name="description" content="Mitchell Geezil's 2027 goal tracker. SMART goals: run 1,000 miles, read 2 books a month, run a half marathon, hit 10K on Instagram, become a senior master coach at solidcore, make $2,000 a month with content to pay my rent. Moonshots: run a full marathon, hit 20K on Instagram.">
+<meta name="description" content="Mitchell Geezil's 2027 goal tracker. SMART goals: run 1,000 miles, read 2 books a month, run a half marathon, hit 10K on Instagram, get promoted to senior master coach at solidcore, make $2,000 a month with content to pay my rent. Moonshots: run a full marathon, hit 20K on Instagram.">
 <meta property="og:title" content="2027 goal tracker">
-<meta property="og:description" content="SMART goals: run 1,000 miles, read 2 books a month, run a half marathon, hit 10K on Instagram, become a senior master coach at solidcore, make $2,000 a month with content to pay my rent. Moonshots: run a full marathon, hit 20K on Instagram.">
+<meta property="og:description" content="SMART goals: run 1,000 miles, read 2 books a month, run a half marathon, hit 10K on Instagram, get promoted to senior master coach at solidcore, make $2,000 a month with content to pay my rent. Moonshots: run a full marathon, hit 20K on Instagram.">
 <meta property="og:image" content="https://mitchellgeezil.com/img/mitchell.jpg">
 <meta property="og:url" content="https://mitchellgeezil.com/2027/">
 <meta property="og:type" content="website">
@@ -75,7 +75,7 @@ footer.sub{margin-inline:auto}footer{padding-block:48px max(48px,env(safe-area-i
 {
 // Everything on this page comes from goals.json. Goals sit in the "groups" listed there sorted by due
 // date and numbered. Every goal has the same layout. The first goal in the file also gets the big map and charts.
-// Goal types: "total" adds entries up. "number" uses the latest entry. "yes" is done once it has an entry.
+// Goal types: "total" adds entries up. "number" uses the latest entry. "yes" shows only its title and due date until it has an entry, then "Done".
 // "steps" is a short checklist: a step is done once it has a date.
 // Add "pace" to a run, like "pace":"9:06", and the page tracks average pace over time.
 // "months" has one box per month. List month numbers under "hit" or "missed", like "hit":[1,2].
@@ -124,7 +124,7 @@ function render(data){
   const sections=groups.map((q,i)=>{
     const list=data.goals.filter(x=>x.group===q.id).sort((a,b)=>at(a.due)-at(b.due));if(!list.length)return'';
     return`<section class="sec${i%2?' band':''}"><div class="in"><h2>${esc(q.title)}</h2><p class="sub">${list.length} ${esc(q.kind)} for ${data.year}.</p>
-    ${list.map((x,k)=>`<article class="goal"><div><p class="num"><i></i>${esc(q.label)} ${k+1}</p><h3>${esc(x.title)}</h3><p class="sub">${x.when?esc(x.when):'Due '+nice(x.due)}</p></div><div>${x===g?big:body(x,stats(x,today))}</div></article>`).join('')}</div></section>`;
+    ${list.map((x,k)=>`<article class="goal"><div><p class="num"><i></i>${esc(q.label)} ${k+1}</p><h3>${esc(x.title)}</h3><p class="sub">${x.when?esc(x.when):'Due '+nice(x.due)}</p></div>${(h=>h?`<div>${h}</div>`:"")(x===g?big:body(x,stats(x,today)))}</article>`).join('')}</div></section>`;
   }).join('');
   app.innerHTML=`<div class="in top"><h1>${esc(data.title)}</h1><p class="sub">Day ${day} of ${yDays}</p></div>
   ${sections}
@@ -145,7 +145,7 @@ function body(g,s){
     return`<p class="n">${k} <small>of ${g.steps.length} steps</small></p>
     <ul class="steps">${g.steps.map(x=>`<li><i${x.date?' class="on"':''}></i>${esc(x.name)}<span>${x.date?'Done '+nice(x.date):'Not yet'}</span></li>`).join('')}</ul>${note}`;
   }
-  if(g.type==='yes')return`<p class="n">${s.es.length?'Done <small>'+nice(s.es.at(-1).date)+'</small>':'Not yet'}</p>${note}`;
+  if(g.type==='yes')return s.es.length?`<p class="n">Done <small>${nice(s.es.at(-1).date)}</small></p>${note}`:note;
   const pc=v=>clamp(v/g.target*100,0,100), p=g.prefix||'', num=g.type==='number';
   return`<p class="n">${esc(p)}${fmt(s.now)} <small>of ${esc(p)}${fmt(g.target)} ${esc(g.units)}</small></p>
   <div class="meter" role="img" aria-label="${fmt(pc(s.now),0)}% done"><b style="width:${pc(s.now)}%"></b></div>
