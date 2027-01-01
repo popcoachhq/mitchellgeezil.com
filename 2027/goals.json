@@ -143,6 +143,16 @@
         }
       ],
       "group": "moonshot"
+    },
+    {
+      "id": "content-income",
+      "type": "months",
+      "title": "Make $2,000 a month with content",
+      "start": "2027-01-01",
+      "due": "2027-12-31",
+      "hit": [],
+      "missed": [],
+      "group": "moonshot"
     }
   ]
 }
