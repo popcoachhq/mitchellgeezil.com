@@ -43,7 +43,7 @@ h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800;line-height:.98;letter-spa
 .sec-body{min-width:0;font-size:1.05rem}
 .sec-body>p:last-child{margin-bottom:0}
 #what-i-do{border-top:0;padding:56px 0 60px}
-#what-i-do::before{content:"";position:absolute;inset:0 -100vw;background:var(--band);z-index:-1;border-radius:0}
+#what-i-do::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--band);z-index:-1;border-radius:0}
 .offers{list-style:none;margin:0 0 20px;padding:0}
 .offers li{padding:16px 0;border-top:1px solid var(--rule);font-size:1.05rem}
 .offers li:first-child{border-top:0;padding-top:0}
