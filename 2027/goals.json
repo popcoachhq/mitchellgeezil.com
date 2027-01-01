@@ -13,6 +13,19 @@
       "start": "2027-01-01",
       "due": "2027-12-31",
       "entries": []
+    },
+    {
+      "id": "books",
+      "type": "total",
+      "title": "Read 2 books a month",
+      "target": 24,
+      "unit": "book",
+      "units": "books",
+      "entryName": "book",
+      "paceBy": "month",
+      "start": "2027-01-01",
+      "due": "2027-12-31",
+      "entries": []
     }
   ]
 }
