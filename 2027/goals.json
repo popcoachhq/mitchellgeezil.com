@@ -25,7 +25,8 @@
       "entries": [
         {
           "date": "2027-01-01",
-          "amount": 5
+          "amount": 5.01,
+          "pace": "8:53"
         }
       ],
       "group": "smart"
