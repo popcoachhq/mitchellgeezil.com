@@ -23,10 +23,7 @@
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Figtree,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--done);text-decoration-thickness:2px;text-underline-offset:3px}
 a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.bar{border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
-.in{max-width:1120px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
-.bar .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-block:14px;font-size:15px;font-weight:500}
-.bar a{text-decoration:none}.bar .me{font-weight:800;font-size:18px;letter-spacing:-.02em}.bar span{display:flex;gap:20px}
+.in{max-width:1120px;margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px))}
 .top{padding-block:40px 36px}
 h1{font-size:clamp(2.5rem,8vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance}
 h2{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0 0 6px}
@@ -69,7 +66,7 @@ footer.sub{margin-inline:auto}footer{padding-block:48px max(48px,env(safe-area-i
 </style>
 </head>
 <body>
-<header class="bar"><div class="in"><a class="me" href="/">Mitchell Geezil</a><span><a href="/10k/">Road to 10K</a><a href="/links/">Links</a><a href="https://www.instagram.com/mitchyinmotion/">Instagram</a></span></div></header>
+<script src="/menu.js"></script>
 <main id="app"><noscript><p class="in">This page needs JavaScript to draw the tracker.</p></noscript></main>
 <script>
 {
