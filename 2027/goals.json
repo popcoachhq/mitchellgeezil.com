@@ -26,6 +26,40 @@
       "start": "2027-01-01",
       "due": "2027-12-31",
       "entries": []
+    },
+    {
+      "id": "half",
+      "type": "steps",
+      "title": "Run a half marathon",
+      "start": "2027-01-01",
+      "due": "2027-12-31",
+      "steps": [
+        {
+          "name": "Sign up",
+          "date": null
+        },
+        {
+          "name": "Run it",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "type": "steps",
+      "title": "Run a full marathon",
+      "start": "2027-01-01",
+      "due": "2027-12-31",
+      "steps": [
+        {
+          "name": "Sign up",
+          "date": null
+        },
+        {
+          "name": "Run it",
+          "date": null
+        }
+      ]
     }
   ]
 }

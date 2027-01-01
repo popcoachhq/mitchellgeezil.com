@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 goal tracker · Mitchell Geezil</title>
-<meta name="description" content="Mitchell Geezil's 2027 goal tracker. Run 1,000 miles. Read 2 books a month.">
+<meta name="description" content="Mitchell Geezil's 2027 goal tracker. Run 1,000 miles. Read 2 books a month. Run a half marathon and a full marathon.">
 <meta property="og:title" content="2027 goal tracker">
-<meta property="og:description" content="Run 1,000 miles. Read 2 books a month.">
+<meta property="og:description" content="Run 1,000 miles. Read 2 books a month. Run a half marathon and a full marathon.">
 <meta property="og:image" content="https://mitchellgeezil.com/img/mitchell.jpg">
 <meta property="og:url" content="https://mitchellgeezil.com/2027/">
 <meta property="og:type" content="website">
@@ -59,6 +59,8 @@ th::first-letter,.tip::first-letter{text-transform:uppercase}th,td{text-align:le
 .meter b{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--done)}
 .meter i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fg)}
 .card .s{color:var(--fg-2);font-size:15px;font-weight:600}
+.steps{list-style:none;margin:8px 0 0;padding:0}.steps li{display:flex;align-items:center;gap:9px;padding:5px 0;font-weight:600}
+.steps i{width:16px;height:16px;border-radius:4px;background:var(--todo)}.steps .on{background:var(--done)}.steps span{margin-left:auto;color:var(--fg-2);font-size:15px}
 footer{padding-block:48px max(48px,env(safe-area-inset-bottom,0px));color:var(--fg-2)}
 @media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}.top{padding-top:24px}.mon .l{display:none}.col{font-size:13px}}
 @media(min-width:641px){.mon .s1{display:none}}
@@ -71,6 +73,7 @@ footer{padding-block:48px max(48px,env(safe-area-inset-bottom,0px));color:var(--
 {
 // Everything on this page comes from goals.json. The first goal gets the big map, the rest get cards.
 // Goal types: "total" adds entries up. "number" uses the latest entry. "yes" is done once it has an entry.
+// "steps" is a short checklist: a step is done once it has a date.
 const DAY=864e5, MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -123,6 +126,11 @@ function render(data){
 }
 
 function card(g,s){
+  if(g.type==='steps'){
+    const k=g.steps.filter(x=>x.date).length, all=k===g.steps.length;
+    return`<div class="card"><h4>${esc(g.title)}</h4><p class="n">${all?'Done':k+` <small>of ${g.steps.length} steps</small>`}</p>
+    <ul class="steps">${g.steps.map(x=>`<li><i${x.date?' class="on"':''}></i>${esc(x.name)}<span>${x.date?'Done '+nice(x.date):'Not yet'}</span></li>`).join('')}</ul></div>`;
+  }
   if(g.type==='yes')return`<div class="card"><h4>${esc(g.title)}</h4><p class="n">${s.es.length?'Done':'Not yet'}</p><p class="s">${s.es.length?nice(s.es.at(-1).date):'Due '+nice(g.due)}</p></div>`;
   const pc=v=>clamp((v-s.from)/(g.target-s.from)*100,0,100), p=g.prefix||'';
   return`<div class="card"><h4>${esc(g.title)}</h4><p class="n">${esc(p)}${fmt(s.now)} <small>of ${esc(p)}${fmt(g.target)} ${esc(g.units)}</small></p>
