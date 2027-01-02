@@ -212,12 +212,15 @@ function drawMap(g,s){
   const ends=[];s.es.reduce((a,e)=>(ends.push([a+e.amount,e]),a+e.amount),0);
   let cols,step,pad;
   const draw=()=>{
-    const w=svg.clientWidth, big=n>200; cols=big?(w<640?25:50):(w<640?10:25); pad=big?44:0; step=(w-pad)/cols;
+    const w=svg.clientWidth, big=n>200;pad=big?44:0;
+    // Big maps fit on one screen: 25 squares a row if all the rows fit under the menu, 50 a row if they don't.
+    const room=innerHeight-(document.querySelector('.menu')?.offsetHeight||0)-60;
+    cols=big?((w-pad)/25*Math.ceil(n/25)<=room?25:50):(w<640?10:25);step=(w-pad)/cols;
     const gap=step>15?3:2, c=step-gap, rows=Math.ceil(n/cols), h=rows*step-gap; let out='';
     for(let i=0;i<n;i++){
       const x=pad+i%cols*step, y=Math.floor(i/cols)*step, full=clamp(s.now/unit-i,0,1), base=i<Math.floor(s.pace/unit)?'pace':'todo';
       out+=`<rect x="${x}" y="${y}" width="${c}" height="${c}" rx="${c*.22}" fill="var(--${full===1?'done':base})"/>`;
-      if(full>0&&full<1)out+=`<rect x="${x}" y="${y}" width="${c*full}" height="${c}" rx="${Math.min(c*.22,c*full/2)}" fill="var(--done)"/>`;
+      if(full>=.15&&full<1)out+=`<rect x="${x}" y="${y}" width="${c*full}" height="${c}" rx="${Math.min(c*.22,c*full/2)}" fill="var(--done)"/>`;
     }
     if(big)for(let v=100;v<=n;v+=100)out+=`<text x="${pad-8}" y="${(Math.ceil(v/cols)-1)*step+c/2+5}" text-anchor="end">${fmt(v*unit,0)}</text>`;
     svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';svg.innerHTML=out;

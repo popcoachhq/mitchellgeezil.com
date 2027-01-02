@@ -1,5 +1,5 @@
 // The menu for every page on mitchellgeezil.com. Change it here and it changes everywhere.
-// It stays at the top while you scroll. The padding and the shadow fill the strip above it in Safari, so no text shows there.
+// It stays at the top while you scroll. The shadow fills any strip above it in Safari, so no text shows there.
 // Each page loads it as the first thing in <body>: <script src="/menu.js"></script>
 (function(){
   var items=[
@@ -11,7 +11,7 @@
     ['Contact me','/#contact'],
     ['LinkedIn','https://www.linkedin.com/in/mitchellgeezil/']
   ];
-  var css='.menu{--m-bg:#F7F4EF;--m-fg:#1A1140;--m-rule:#D8D3C8;position:sticky;top:0;z-index:20;background:var(--m-bg);color:var(--m-fg);border-bottom:1px solid var(--m-rule);box-shadow:0 -200px 0 var(--m-bg);padding-top:env(safe-area-inset-top,0px);margin:0;text-align:left;font:500 15px/1.5 Figtree,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased}'
+  var css='.menu{--m-bg:#F7F4EF;--m-fg:#1A1140;--m-rule:#D8D3C8;position:sticky;top:0;z-index:20;background:var(--m-bg);color:var(--m-fg);border-bottom:1px solid var(--m-rule);box-shadow:0 -200px 0 var(--m-bg);margin:0;text-align:left;font:500 15px/1.5 Figtree,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased}'
   +'@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .menu{--m-bg:#141020;--m-fg:#F3EFE8;--m-rule:#2F2944}}'
   +'.menu *{box-sizing:border-box}'
   +'.menu nav{max-width:1120px;margin:0 auto;padding:14px max(24px,env(safe-area-inset-right,0px)) 14px max(24px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}'
