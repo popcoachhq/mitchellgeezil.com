@@ -109,11 +109,11 @@
       "entries": []
     },
     {
-      "id": "instagram-50k",
+      "id": "instagram-moonshot",
       "type": "number",
-      "title": "Hit 50K followers on Instagram",
+      "title": "Hit 1 million followers on Instagram",
       "from": 5118,
-      "target": 50000,
+      "target": 1000000,
       "unit": "follower",
       "units": "followers",
       "start": "2027-01-01",
