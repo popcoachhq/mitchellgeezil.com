@@ -41,12 +41,10 @@
       "unit": "book",
       "units": "books",
       "entryName": "book",
-      "paceBy": "month",
       "start": "2027-01-01",
       "due": "2027-12-31",
       "entries": [],
-      "group": "smart",
-      "hideStatus": true
+      "group": "smart"
     },
     {
       "id": "half",
@@ -80,8 +78,7 @@
           "amount": 5118
         }
       ],
-      "group": "smart",
-      "hideStatus": true
+      "group": "smart"
     },
     {
       "id": "coach",
@@ -99,7 +96,6 @@
       "start": "2027-01-01",
       "due": "2027-12-31",
       "hit": [],
-      "missed": [],
       "group": "smart",
       "when": ""
     },
@@ -135,8 +131,7 @@
           "amount": 5118
         }
       ],
-      "group": "moonshot",
-      "hideStatus": true
+      "group": "moonshot"
     }
   ]
 }
