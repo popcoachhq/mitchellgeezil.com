@@ -109,11 +109,11 @@
       "entries": []
     },
     {
-      "id": "instagram-20k",
+      "id": "instagram-50k",
       "type": "number",
-      "title": "Hit 20K followers on Instagram",
+      "title": "Hit 50K followers on Instagram",
       "from": 5118,
-      "target": 20000,
+      "target": 50000,
       "unit": "follower",
       "units": "followers",
       "start": "2027-01-01",
