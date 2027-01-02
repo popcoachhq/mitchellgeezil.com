@@ -76,6 +76,7 @@ footer.sub{margin-inline:auto}footer{padding-block:48px max(48px,env(safe-area-i
 // "steps" is a short checklist: a step is done once it has a date.
 // Add "pace" to a run, like "pace":"9:06", and the page tracks average pace over time.
 // Add "hideStatus":true to a goal to drop the line of text under its bar.
+// "when" replaces the due date text. "when":"" hides it, and the goal still sorts by "due".
 // "months" has one box per month. List month numbers under "hit" or "missed", like "hit":[1,2].
 const DAY=864e5, MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const app=document.getElementById('app');
@@ -122,7 +123,7 @@ function render(data){
   const sections=groups.map((q,i)=>{
     const list=data.goals.filter(x=>x.group===q.id).sort((a,b)=>at(a.due)-at(b.due));if(!list.length)return'';
     return`<section class="sec${i%2?' band':''}"><div class="in"><h2>${esc(q.title)}</h2>
-    ${list.map((x,k)=>`<article class="goal"><div><p class="num"><i></i>${esc(q.label)} ${k+1}</p><h3>${esc(x.title)}</h3><p class="sub">${x.when?esc(x.when):'Due '+nice(x.due)}</p></div>${(h=>h?`<div>${h}</div>`:"")(x===g?big:body(x,stats(x,today)))}</article>`).join('')}</div></section>`;
+    ${list.map((x,k)=>`<article class="goal"><div><p class="num"><i></i>${esc(q.label)} ${k+1}</p><h3>${esc(x.title)}</h3>${x.when===''?'':`<p class="sub">${x.when?esc(x.when):'Due '+nice(x.due)}</p>`}</div>${(h=>h?`<div>${h}</div>`:"")(x===g?big:body(x,stats(x,today)))}</article>`).join('')}</div></section>`;
   }).join('');
   app.innerHTML=`<div class="in top"><h1>${esc(data.title)}</h1><p class="sub">Day ${day} of ${yDays}</p></div>
   ${sections}
@@ -213,18 +214,21 @@ function drawMap(g,s){
   const ends=[];s.es.reduce((a,e)=>(ends.push([a+e.amount,e]),a+e.amount),0);
   let cols,step,pad;
   const draw=()=>{
-    const w=svg.clientWidth, big=n>200;pad=big?44:0;
-    // Big maps fit on one screen: 25 squares a row if all the rows fit under the menu, 50 a row if they don't.
+    const w=svg.clientWidth, big=n>200;pad=big?50:0;
+    // Big maps fit on one screen: the biggest squares whose rows all fit under the menu.
     const room=innerHeight-(document.querySelector('.menu')?.offsetHeight||0)-60;
-    cols=big?((w-pad)/25*Math.ceil(n/25)<=room?25:50):(w<640?10:25);step=(w-pad)/cols;
+    cols=big?[25,40].find(k=>(w-pad)/k*Math.ceil(n/k)<=room)||50:(w<640?10:25);step=(w-pad)/cols;
+    // Phones always get 25 a row. If the screen is short, the squares shrink a little to fit.
+    if(big&&w<480){cols=25;step=(w-pad)/25;step=Math.min(step,Math.max(room/Math.ceil(n/25),step*.75))}
     const gap=step>15?3:2, c=step-gap, rows=Math.ceil(n/cols), h=rows*step-gap; let out='';
     for(let i=0;i<n;i++){
       const x=pad+i%cols*step, y=Math.floor(i/cols)*step, full=clamp(s.now/unit-i,0,1), base=i<Math.floor(s.pace/unit)?'pace':'todo';
       out+=`<rect x="${x}" y="${y}" width="${c}" height="${c}" rx="${c*.22}" fill="var(--${full===1?'done':base})"/>`;
       if(full>=.15&&full<1)out+=`<rect x="${x}" y="${y}" width="${c*full}" height="${c}" rx="${Math.min(c*.22,c*full/2)}" fill="var(--done)"/>`;
     }
-    if(big)for(let v=100;v<=n;v+=100)out+=`<text x="${pad-8}" y="${(Math.ceil(v/cols)-1)*step+c/2+5}" text-anchor="end">${fmt(v*unit,0)}</text>`;
-    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';svg.innerHTML=out;
+    // Labels sit on rows that end on an even hundred.
+    if(big)for(let v=100;v<=n;v+=100)if(v%cols===0)out+=`<text x="${pad-8}" y="${(Math.ceil(v/cols)-1)*step+c/2+5}" text-anchor="end">${fmt(v*unit,0)}</text>`;
+    svg.setAttribute('viewBox',`0 0 ${w} ${h+8}`);svg.style.height=h+8+'px';svg.innerHTML=out;
   };
   const show=e=>{
     const r=svg.getBoundingClientRect(), cx=Math.floor((e.clientX-r.left-pad)/step), cy=Math.floor((e.clientY-r.top)/step), i=cy*cols+cx;

@@ -45,7 +45,8 @@
       "start": "2027-01-01",
       "due": "2027-12-31",
       "entries": [],
-      "group": "smart"
+      "group": "smart",
+      "hideStatus": true
     },
     {
       "id": "half",
@@ -100,7 +101,7 @@
       "hit": [],
       "missed": [],
       "group": "smart",
-      "when": "Every month through Dec 31"
+      "when": ""
     },
     {
       "id": "full",
@@ -134,7 +135,8 @@
           "amount": 5118
         }
       ],
-      "group": "moonshot"
+      "group": "moonshot",
+      "hideStatus": true
     }
   ]
 }
