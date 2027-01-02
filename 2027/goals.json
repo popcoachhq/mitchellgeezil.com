@@ -79,7 +79,8 @@
           "amount": 5118
         }
       ],
-      "group": "smart"
+      "group": "smart",
+      "hideStatus": true
     },
     {
       "id": "coach",

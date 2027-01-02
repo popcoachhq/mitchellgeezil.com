@@ -75,6 +75,7 @@ footer.sub{margin-inline:auto}footer{padding-block:48px max(48px,env(safe-area-i
 // Goal types: "total" adds entries up. "number" uses the latest entry. "yes" shows only its title and due date until it has an entry, then "Done".
 // "steps" is a short checklist: a step is done once it has a date.
 // Add "pace" to a run, like "pace":"9:06", and the page tracks average pace over time.
+// Add "hideStatus":true to a goal to drop the line of text under its bar.
 // "months" has one box per month. List month numbers under "hit" or "missed", like "hit":[1,2].
 const DAY=864e5, MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const app=document.getElementById('app');
@@ -145,8 +146,8 @@ function body(g,s){
   if(g.type==='yes')return s.es.length?`<p class="n">Done <small>${nice(s.es.at(-1).date)}</small></p>${note}`:note;
   const pc=v=>clamp(v/g.target*100,0,100), p=g.prefix||'', num=g.type==='number';
   return`<p class="n">${esc(p)}${fmt(s.now)} <small>of ${esc(p)}${fmt(g.target)} ${esc(g.units)}</small></p>
-  <div class="meter" role="img" aria-label="${fmt(pc(s.now),0)}% done"><b style="width:${pc(s.now)}%"></b></div>
-  <p class="sub">${s.done?'Done.':paceText(g,s,num?0:1)}${num?`${s.done||!s.days?'':` Needs ${fmt(Math.ceil(s.left/s.days))} a day.`}${s.es.length?' Updated '+nice(s.es.at(-1).date)+'.':''}${g.source?` <a href="${esc(g.source.page)}">${esc(g.source.link)}</a>`:''}`:''}</p>${note}`;
+  <div class="meter" role="img" aria-label="${fmt(pc(s.now),0)}% done"><b style="width:${pc(s.now)}%"></b></div>${g.hideStatus?'':`
+  <p class="sub">${s.done?'Done.':paceText(g,s,num?0:1)}${num?`${s.done||!s.days?'':` Needs ${fmt(Math.ceil(s.left/s.days))} a day.`}${s.es.length?' Updated '+nice(s.es.at(-1).date)+'.':''}${g.source?` <a href="${esc(g.source.page)}">${esc(g.source.link)}</a>`:''}`:''}</p>`}${note}`;
 }
 
 // A goal with a "source" reads its latest number from another page on the same site.
